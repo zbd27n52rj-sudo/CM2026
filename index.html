@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+<meta name="theme-color" content="#6d28d9" />
+<title>Calendrier CM 2026 · Pronostics Nico dG</title>
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236d28d9'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3E26%3C/text%3E%3C/svg%3E" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#11131a; --violet:#6d28d9; --violet-soft:#ede9fe;
+    --line:#e6e3df; --paper:#fbfaf7; --muted:#56524c; --faint:#8a857d;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px;}
+  .kicker{font-size:11px;letter-spacing:.18em;font-weight:700;color:var(--violet);margin-bottom:8px;}
+  h1{font-family:'Bricolage Grotesque','Inter',sans-serif;
+    font-size:clamp(34px,7vw,56px);line-height:.98;font-weight:800;
+    letter-spacing:-.02em;margin:0 0 10px;}
+  .sub{font-size:14px;color:var(--muted);margin:0;max-width:560px;line-height:1.5;}
+  .filters{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;
+    padding:16px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;margin:26px 0 14px;}
+  .field{display:flex;flex-direction:column;gap:6px;flex:1 1 180px;min-width:150px;}
+  label{font-size:11px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--faint);}
+  select{appearance:none;padding:10px 12px;border-radius:9px;
+    border:1px solid var(--line);background:#fff;font-size:14px;color:var(--ink);
+    cursor:pointer;font-family:inherit;width:100%;}
+  .actions{display:flex;gap:8px;flex:0 0 auto;padding-bottom:1px;}
+  button{font-family:inherit;cursor:pointer;border-radius:9px;
+    font-size:13px;padding:10px 16px;transition:filter .15s ease;}
+  button:hover{filter:brightness(1.05);}
+  .btn-primary{border:none;background:var(--violet);color:#fff;font-weight:700;}
+  .btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;}
+  select:focus,button:focus{outline:2px solid var(--violet);outline-offset:2px;}
+  .count{font-size:13px;color:var(--muted);margin:4px 2px 18px;}
+  .day-block{margin-bottom:26px;}
+  .day-head{font-size:13px;font-weight:700;text-transform:capitalize;
+    color:var(--violet);border-bottom:2px solid var(--violet-soft);
+    padding-bottom:6px;margin-bottom:12px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;
+    padding:14px;display:flex;flex-direction:column;gap:10px;}
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .group-tag{font-size:10.5px;font-weight:700;color:var(--muted);
+    background:#f1efea;padding:3px 8px;border-radius:6px;}
+  .phase-tag{font-size:10.5px;font-weight:600;color:var(--faint);}
+  .time{margin-left:auto;font-size:13px;font-weight:800;
+    font-variant-numeric:tabular-nums;}
+  .teams{display:flex;align-items:center;gap:10px;}
+  .team{flex:1;font-size:15px;font-weight:600;display:flex;align-items:center;gap:6px;}
+  .team.right{justify-content:flex-end;text-align:right;}
+  .team.win{color:var(--violet);font-weight:800;}
+  .vs{color:#c4bfb6;font-size:13px;font-weight:600;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--violet);
+    display:inline-block;flex:0 0 auto;}
+  .prono-row{display:flex;align-items:center;gap:8px;
+    border-top:1px solid var(--line);padding-top:10px;}
+  .prono-label{font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--faint);}
+  .prono-val{font-size:13px;font-weight:700;color:var(--violet);
+    background:var(--violet-soft);padding:3px 10px;border-radius:20px;}
+  .prono-val.draw{color:var(--muted);background:#f1efea;}
+  .empty{padding:40px 20px;text-align:center;color:var(--faint);
+    background:#fff;border:1px dashed var(--line);border-radius:12px;}
+  .footer{margin-top:30px;font-size:12px;color:var(--faint);line-height:1.6;
+    border-top:1px solid var(--line);padding-top:16px;}
+  @media (prefers-reduced-motion:reduce){button{transition:none;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">FIFA WORLD CUP · USA / CANADA / MEXIQUE</div>
+    <h1>Coupe du Monde 2026</h1>
+    <p class="sub">Calendrier complet · 104 matchs · horaires en heure française ·
+      croisé avec les pronostics de <strong>Nico dG</strong></p>
+  </header>
+
+  <section class="filters" aria-label="Filtres">
+    <div class="field">
+      <label for="f-date">Date</label>
+      <select id="f-date"></select>
+    </div>
+    <div class="field">
+      <label for="f-team">Équipe</label>
+      <select id="f-team"></select>
+    </div>
+    <div class="field">
+      <label for="f-group">Groupe / Tour</label>
+      <select id="f-group"></select>
+    </div>
+    <div class="actions">
+      <button class="btn-primary" id="btn-today">Matchs du jour</button>
+      <button class="btn-ghost" id="btn-reset">Tout afficher</button>
+    </div>
+  </section>
+
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+
+  <footer class="footer">
+    Pronostic affiché en violet · « Match nul » = nul prédit ·
+    En phase finale, le pronostic indique l'équipe qualifiée selon Nico dG.
+    Les horaires sont en heure française : un match nocturne aux États-Unis
+    peut apparaître à la date du lendemain.
+  </footer>
+</div>
+
+<script>
+// ── Données : calendrier officiel (heure française) + pronostics Nico dG ──
+const MATCHES = [
+  {date:"2026-06-11",time:"21h00",phase:"Groupes",group:"Groupe A",t1:"Mexique",t2:"Afrique du Sud",prono:"Mexique"},
+  {date:"2026-06-12",time:"04h00",phase:"Groupes",group:"Groupe A",t1:"Corée du Sud",t2:"Rép. Tchèque",prono:"Rép. Tchèque"},
+  {date:"2026-06-12",time:"21h00",phase:"Groupes",group:"Groupe B",t1:"Canada",t2:"Bosnie-Herz.",prono:"="},
+  {date:"2026-06-13",time:"03h00",phase:"Groupes",group:"Groupe D",t1:"États-Unis",t2:"Paraguay",prono:"="},
+  {date:"2026-06-13",time:"21h00",phase:"Groupes",group:"Groupe B",t1:"Qatar",t2:"Suisse",prono:"Suisse"},
+  {date:"2026-06-14",time:"00h00",phase:"Groupes",group:"Groupe C",t1:"Brésil",t2:"Maroc",prono:"="},
+  {date:"2026-06-14",time:"03h00",phase:"Groupes",group:"Groupe C",t1:"Haïti",t2:"Écosse",prono:"Écosse"},
+  {date:"2026-06-14",time:"06h00",phase:"Groupes",group:"Groupe D",t1:"Australie",t2:"Turquie",prono:"Turquie"},
+  {date:"2026-06-14",time:"19h00",phase:"Groupes",group:"Groupe E",t1:"Allemagne",t2:"Curaçao",prono:"Allemagne"},
+  {date:"2026-06-14",time:"22h00",phase:"Groupes",group:"Groupe F",t1:"Pays-Bas",t2:"Japon",prono:"Pays-Bas"},
+  {date:"2026-06-15",time:"01h00",phase:"Groupes",group:"Groupe E",t1:"Côte d'Ivoire",t2:"Équateur",prono:"Côte d'Ivoire"},
+  {date:"2026-06-15",time:"04h00",phase:"Groupes",group:"Groupe F",t1:"Suède",t2:"Tunisie",prono:"="},
+  {date:"2026-06-15",time:"18h00",phase:"Groupes",group:"Groupe H",t1:"Espagne",t2:"Cap-Vert",prono:"Espagne"},
+  {date:"2026-06-15",time:"21h00",phase:"Groupes",group:"Groupe G",t1:"Belgique",t2:"Égypte",prono:"Belgique"},
+  {date:"2026-06-16",time:"00h00",phase:"Groupes",group:"Groupe H",t1:"Arabie Saoud.",t2:"Uruguay",prono:"Uruguay"},
+  {date:"2026-06-16",time:"03h00",phase:"Groupes",group:"Groupe G",t1:"Iran",t2:"Nouv. Zélande",prono:"Nouv. Zélande"},
+  {date:"2026-06-16",time:"21h00",phase:"Groupes",group:"Groupe I",t1:"France",t2:"Sénégal",prono:"France"},
+  {date:"2026-06-17",time:"00h00",phase:"Groupes",group:"Groupe I",t1:"Irak",t2:"Norvège",prono:"Norvège"},
+  {date:"2026-06-17",time:"03h00",phase:"Groupes",group:"Groupe J",t1:"Argentine",t2:"Algérie",prono:"Argentine"},
+  {date:"2026-06-17",time:"06h00",phase:"Groupes",group:"Groupe J",t1:"Autriche",t2:"Jordanie",prono:"Autriche"},
+  {date:"2026-06-17",time:"19h00",phase:"Groupes",group:"Groupe K",t1:"Portugal",t2:"RD Congo",prono:"Portugal"},
+  {date:"2026-06-17",time:"22h00",phase:"Groupes",group:"Groupe L",t1:"Angleterre",t2:"Croatie",prono:"="},
+  {date:"2026-06-18",time:"01h00",phase:"Groupes",group:"Groupe L",t1:"Ghana",t2:"Panama",prono:"Ghana"},
+  {date:"2026-06-18",time:"04h00",phase:"Groupes",group:"Groupe K",t1:"Ouzbékistan",t2:"Colombie",prono:"Colombie"},
+  {date:"2026-06-18",time:"18h00",phase:"Groupes",group:"Groupe A",t1:"Rép. Tchèque",t2:"Afrique du Sud",prono:"Rép. Tchèque"},
+  {date:"2026-06-18",time:"21h00",phase:"Groupes",group:"Groupe B",t1:"Suisse",t2:"Bosnie-Herz.",prono:"="},
+  {date:"2026-06-19",time:"00h00",phase:"Groupes",group:"Groupe B",t1:"Canada",t2:"Qatar",prono:"Canada"},
+  {date:"2026-06-19",time:"03h00",phase:"Groupes",group:"Groupe A",t1:"Mexique",t2:"Corée du Sud",prono:"Mexique"},
+  {date:"2026-06-19",time:"21h00",phase:"Groupes",group:"Groupe D",t1:"États-Unis",t2:"Australie",prono:"États-Unis"},
+  {date:"2026-06-20",time:"00h00",phase:"Groupes",group:"Groupe C",t1:"Écosse",t2:"Maroc",prono:"Maroc"},
+  {date:"2026-06-20",time:"02h30",phase:"Groupes",group:"Groupe C",t1:"Brésil",t2:"Haïti",prono:"Brésil"},
+  {date:"2026-06-20",time:"05h00",phase:"Groupes",group:"Groupe D",t1:"Turquie",t2:"Paraguay",prono:"Turquie"},
+  {date:"2026-06-20",time:"19h00",phase:"Groupes",group:"Groupe F",t1:"Pays-Bas",t2:"Suède",prono:"Pays-Bas"},
+  {date:"2026-06-20",time:"22h00",phase:"Groupes",group:"Groupe E",t1:"Allemagne",t2:"Côte d'Ivoire",prono:"="},
+  {date:"2026-06-21",time:"02h00",phase:"Groupes",group:"Groupe E",t1:"Équateur",t2:"Curaçao",prono:"Équateur"},
+  {date:"2026-06-21",time:"06h00",phase:"Groupes",group:"Groupe F",t1:"Tunisie",t2:"Japon",prono:"="},
+  {date:"2026-06-21",time:"18h00",phase:"Groupes",group:"Groupe H",t1:"Espagne",t2:"Arabie Saoud.",prono:"Espagne"},
+  {date:"2026-06-21",time:"21h00",phase:"Groupes",group:"Groupe G",t1:"Belgique",t2:"Iran",prono:"Belgique"},
+  {date:"2026-06-22",time:"00h00",phase:"Groupes",group:"Groupe H",t1:"Uruguay",t2:"Cap-Vert",prono:"Uruguay"},
+  {date:"2026-06-22",time:"03h00",phase:"Groupes",group:"Groupe G",t1:"Nouv. Zélande",t2:"Égypte",prono:"Égypte"},
+  {date:"2026-06-22",time:"19h00",phase:"Groupes",group:"Groupe J",t1:"Argentine",t2:"Autriche",prono:"Argentine"},
+  {date:"2026-06-22",time:"23h00",phase:"Groupes",group:"Groupe I",t1:"France",t2:"Irak",prono:"France"},
+  {date:"2026-06-23",time:"02h00",phase:"Groupes",group:"Groupe I",t1:"Norvège",t2:"Sénégal",prono:"Sénégal"},
+  {date:"2026-06-23",time:"05h00",phase:"Groupes",group:"Groupe J",t1:"Jordanie",t2:"Algérie",prono:"Algérie"},
+  {date:"2026-06-23",time:"19h00",phase:"Groupes",group:"Groupe K",t1:"Portugal",t2:"Ouzbékistan",prono:"Portugal"},
+  {date:"2026-06-23",time:"22h00",phase:"Groupes",group:"Groupe L",t1:"Angleterre",t2:"Ghana",prono:"Angleterre"},
+  {date:"2026-06-24",time:"01h00",phase:"Groupes",group:"Groupe L",t1:"Panama",t2:"Croatie",prono:"Croatie"},
+  {date:"2026-06-24",time:"04h00",phase:"Groupes",group:"Groupe K",t1:"Colombie",t2:"RD Congo",prono:"="},
+  {date:"2026-06-24",time:"21h00",phase:"Groupes",group:"Groupe B",t1:"Suisse",t2:"Canada",prono:"Suisse"},
+  {date:"2026-06-24",time:"21h00",phase:"Groupes",group:"Groupe B",t1:"Bosnie-Herz.",t2:"Qatar",prono:"Bosnie-Herz."},
+  {date:"2026-06-25",time:"00h00",phase:"Groupes",group:"Groupe C",t1:"Écosse",t2:"Brésil",prono:"Brésil"},
+  {date:"2026-06-25",time:"00h00",phase:"Groupes",group:"Groupe C",t1:"Maroc",t2:"Haïti",prono:"Maroc"},
+  {date:"2026-06-25",time:"03h00",phase:"Groupes",group:"Groupe A",t1:"Rép. Tchèque",t2:"Mexique",prono:"Rép. Tchèque"},
+  {date:"2026-06-25",time:"03h00",phase:"Groupes",group:"Groupe A",t1:"Afrique du Sud",t2:"Corée du Sud",prono:"="},
+  {date:"2026-06-25",time:"22h00",phase:"Groupes",group:"Groupe E",t1:"Équateur",t2:"Allemagne",prono:"Allemagne"},
+  {date:"2026-06-25",time:"22h00",phase:"Groupes",group:"Groupe E",t1:"Curaçao",t2:"Côte d'Ivoire",prono:"Côte d'Ivoire"},
+  {date:"2026-06-26",time:"01h00",phase:"Groupes",group:"Groupe F",t1:"Japon",t2:"Suède",prono:"="},
+  {date:"2026-06-26",time:"01h00",phase:"Groupes",group:"Groupe F",t1:"Tunisie",t2:"Pays-Bas",prono:"Pays-Bas"},
+  {date:"2026-06-26",time:"04h00",phase:"Groupes",group:"Groupe D",t1:"Turquie",t2:"États-Unis",prono:"="},
+  {date:"2026-06-26",time:"04h00",phase:"Groupes",group:"Groupe D",t1:"Paraguay",t2:"Australie",prono:"Paraguay"},
+  {date:"2026-06-26",time:"21h00",phase:"Groupes",group:"Groupe I",t1:"Norvège",t2:"France",prono:"France"},
+  {date:"2026-06-26",time:"21h00",phase:"Groupes",group:"Groupe I",t1:"Sénégal",t2:"Irak",prono:"Sénégal"},
+  {date:"2026-06-27",time:"02h00",phase:"Groupes",group:"Groupe H",t1:"Cap-Vert",t2:"Arabie Saoud.",prono:"="},
+  {date:"2026-06-27",time:"02h00",phase:"Groupes",group:"Groupe H",t1:"Uruguay",t2:"Espagne",prono:"Espagne"},
+  {date:"2026-06-27",time:"05h00",phase:"Groupes",group:"Groupe G",t1:"Égypte",t2:"Iran",prono:"Égypte"},
+  {date:"2026-06-27",time:"05h00",phase:"Groupes",group:"Groupe G",t1:"Nouv. Zélande",t2:"Belgique",prono:"Belgique"},
+  {date:"2026-06-27",time:"23h00",phase:"Groupes",group:"Groupe L",t1:"Panama",t2:"Angleterre",prono:"Angleterre"},
+  {date:"2026-06-27",time:"23h00",phase:"Groupes",group:"Groupe L",t1:"Croatie",t2:"Ghana",prono:"Croatie"},
+  {date:"2026-06-28",time:"01h30",phase:"Groupes",group:"Groupe K",t1:"Colombie",t2:"Portugal",prono:"="},
+  {date:"2026-06-28",time:"01h30",phase:"Groupes",group:"Groupe K",t1:"RD Congo",t2:"Ouzbékistan",prono:"RD Congo"},
+  {date:"2026-06-28",time:"04h00",phase:"Groupes",group:"Groupe J",t1:"Algérie",t2:"Autriche",prono:"Autriche"},
+  {date:"2026-06-28",time:"04h00",phase:"Groupes",group:"Groupe J",t1:"Jordanie",t2:"Argentine",prono:"Argentine"},
+  {date:"2026-06-28",time:"21h00",phase:"16es",group:"16e — M73",t1:"Mexique",t2:"Bosnie-Herz.",prono:"Mexique"},
+  {date:"2026-06-29",time:"19h00",phase:"16es",group:"16e — M76",t1:"Brésil",t2:"Japon",prono:"Brésil"},
+  {date:"2026-06-29",time:"22h30",phase:"16es",group:"16e — M74",t1:"Allemagne",t2:"Canada",prono:"Allemagne"},
+  {date:"2026-06-30",time:"03h00",phase:"16es",group:"16e — M75",t1:"Pays-Bas",t2:"Maroc",prono:"Pays-Bas"},
+  {date:"2026-06-30",time:"19h00",phase:"16es",group:"16e — M78",t1:"Côte d'Ivoire",t2:"Sénégal",prono:"Sénégal"},
+  {date:"2026-06-30",time:"23h00",phase:"16es",group:"16e — M77",t1:"France",t2:"Paraguay",prono:"France"},
+  {date:"2026-07-01",time:"03h00",phase:"16es",group:"16e — M79",t1:"Rép. Tchèque",t2:"Équateur",prono:"Rép. Tchèque"},
+  {date:"2026-07-01",time:"18h00",phase:"16es",group:"16e — M80",t1:"Angleterre",t2:"Colombie",prono:"Angleterre"},
+  {date:"2026-07-01",time:"22h00",phase:"16es",group:"16e — M82",t1:"Belgique",t2:"Norvège",prono:"Belgique"},
+  {date:"2026-07-02",time:"02h00",phase:"16es",group:"16e — M81",t1:"Turquie",t2:"Algérie",prono:"Turquie"},
+  {date:"2026-07-02",time:"21h00",phase:"16es",group:"16e — M84",t1:"Espagne",t2:"Autriche",prono:"Espagne"},
+  {date:"2026-07-03",time:"01h00",phase:"16es",group:"16e — M83",t1:"RD Congo",t2:"Croatie",prono:"Croatie"},
+  {date:"2026-07-03",time:"05h00",phase:"16es",group:"16e — M85",t1:"Suisse",t2:"Nouv. Zélande",prono:"Suisse"},
+  {date:"2026-07-03",time:"20h00",phase:"16es",group:"16e — M88",t1:"États-Unis",t2:"Égypte",prono:"États-Unis"},
+  {date:"2026-07-04",time:"00h00",phase:"16es",group:"16e — M86",t1:"Argentine",t2:"Uruguay",prono:"Argentine"},
+  {date:"2026-07-04",time:"03h30",phase:"16es",group:"16e — M87",t1:"Portugal",t2:"Ghana",prono:"Portugal"},
+  {date:"2026-07-04",time:"19h00",phase:"8es",group:"8e — M90",t1:"Mexique",t2:"Pays-Bas",prono:"Pays-Bas"},
+  {date:"2026-07-04",time:"23h00",phase:"8es",group:"8e — M89",t1:"Allemagne",t2:"France",prono:"France"},
+  {date:"2026-07-05",time:"22h00",phase:"8es",group:"8e — M91",t1:"Brésil",t2:"Sénégal",prono:"Brésil"},
+  {date:"2026-07-06",time:"02h00",phase:"8es",group:"8e — M92",t1:"Rép. Tchèque",t2:"Angleterre",prono:"Angleterre"},
+  {date:"2026-07-06",time:"21h00",phase:"8es",group:"8e — M93",t1:"Croatie",t2:"Espagne",prono:"Espagne"},
+  {date:"2026-07-07",time:"02h00",phase:"8es",group:"8e — M94",t1:"Turquie",t2:"Belgique",prono:"Belgique"},
+  {date:"2026-07-07",time:"18h00",phase:"8es",group:"8e — M95",t1:"États-Unis",t2:"Argentine",prono:"Argentine"},
+  {date:"2026-07-07",time:"22h00",phase:"8es",group:"8e — M96",t1:"Suisse",t2:"Portugal",prono:"Suisse"},
+  {date:"2026-07-09",time:"22h00",phase:"Quarts",group:"Quart — M97",t1:"Pays-Bas",t2:"France",prono:"France"},
+  {date:"2026-07-10",time:"21h00",phase:"Quarts",group:"Quart — M98",t1:"Espagne",t2:"Belgique",prono:"Espagne"},
+  {date:"2026-07-11",time:"23h00",phase:"Quarts",group:"Quart — M99",t1:"Brésil",t2:"Angleterre",prono:"Brésil"},
+  {date:"2026-07-12",time:"03h00",phase:"Quarts",group:"Quart — M100",t1:"Argentine",t2:"Suisse",prono:"Argentine"},
+  {date:"2026-07-14",time:"21h00",phase:"Demies",group:"Demie — M101",t1:"France",t2:"Espagne",prono:"Espagne"},
+  {date:"2026-07-15",time:"21h00",phase:"Demies",group:"Demie — M102",t1:"Brésil",t2:"Argentine",prono:"Argentine"},
+  {date:"2026-07-18",time:"23h00",phase:"Petite finale",group:"3e place — M103",t1:"France",t2:"Brésil",prono:"France"},
+  {date:"2026-07-19",time:"21h00",phase:"Finale",group:"Finale — M104",t1:"Espagne",t2:"Argentine",prono:"Espagne"},
+];
+
+const PHASE_LABEL={"Groupes":"Phase de groupes","16es":"Seizièmes","8es":"Huitièmes",
+  "Quarts":"Quarts","Demies":"Demi-finales","Petite finale":"Petite finale","Finale":"Finale"};
+const GROUP_FILTERS=[
+  ...["A","B","C","D","E","F","G","H","I","J","K","L"].map(g=>({value:"Groupe "+g,label:"Groupe "+g})),
+  {value:"16es",label:"Seizièmes"},{value:"8es",label:"Huitièmes"},{value:"Quarts",label:"Quarts"},
+  {value:"Demies",label:"Demi-finales"},{value:"Petite finale",label:"Petite finale"},{value:"Finale",label:"Finale"},
+];
+const MONTHS=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const DAYS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const TEAMS=[...new Set(MATCHES.flatMap(m=>[m.t1,m.t2]))].sort((a,b)=>a.localeCompare(b,"fr"));
+const ALL_DATES=[...new Set(MATCHES.map(m=>m.date))].sort();
+
+function fmtDate(iso){const[y,mo,d]=iso.split("-").map(Number);
+  const dt=new Date(y,mo-1,d);return DAYS[dt.getDay()]+" "+d+" "+MONTHS[mo-1];}
+function todayISO(){const n=new Date();
+  return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0");}
+function defaultDate(){const t=todayISO();
+  if(ALL_DATES.includes(t))return t;
+  if(t<ALL_DATES[0])return ALL_DATES[0];
+  if(t>ALL_DATES[ALL_DATES.length-1])return ALL_DATES[ALL_DATES.length-1];
+  return ALL_DATES.find(d=>d>=t)||ALL_DATES[0];}
+
+let state={date:defaultDate(),team:"",group:""};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function render(){
+  const f=MATCHES.filter(m=>{
+    if(state.date&&m.date!==state.date)return false;
+    if(state.team&&m.t1!==state.team&&m.t2!==state.team)return false;
+    if(state.group&&m.group!==state.group&&m.phase!==state.group)return false;
+    return true;
+  }).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+
+  // compteur
+  const parts=[f.length+" match"+(f.length>1?"s":"")];
+  if(state.date)parts.push("<strong>"+fmtDate(state.date)+"</strong>"+(state.date===todayISO()?" (aujourd'hui)":""));
+  if(state.team)parts.push(esc(state.team));
+  if(state.group)parts.push((GROUP_FILTERS.find(g=>g.value===state.group)||{}).label||state.group);
+  document.getElementById("count").innerHTML=parts.join(" · ");
+
+  // liste groupée par jour
+  const list=document.getElementById("list");
+  if(f.length===0){list.innerHTML='<div class="empty">Aucun match pour ce filtre. Essaie une autre date ou réinitialise.</div>';return;}
+  const byDay=new Map();
+  for(const m of f){if(!byDay.has(m.date))byDay.set(m.date,[]);byDay.get(m.date).push(m);}
+  let html="";
+  for(const[day,ms]of byDay){
+    html+='<div class="day-block"><h2 class="day-head">'+fmtDate(day)+'</h2><div class="cards">';
+    for(const m of ms){
+      const draw=m.prono==="=";
+      const w1=!draw&&m.prono===m.t1, w2=!draw&&m.prono===m.t2;
+      html+='<article class="card"><div class="card-top">'
+        +'<span class="group-tag">'+esc(m.group)+'</span>'
+        +'<span class="phase-tag">'+PHASE_LABEL[m.phase]+'</span>'
+        +'<span class="time">'+m.time+'</span></div>'
+        +'<div class="teams">'
+        +'<span class="team'+(w1?' win':'')+'">'+(w1?'<span class="dot"></span>':'')+esc(m.t1)+'</span>'
+        +'<span class="vs">—</span>'
+        +'<span class="team right'+(w2?' win':'')+'">'+esc(m.t2)+(w2?'<span class="dot"></span>':'')+'</span>'
+        +'</div><div class="prono-row"><span class="prono-label">Prono</span>'
+        +'<span class="prono-val'+(draw?' draw':'')+'">'+(draw?'Match nul':esc(m.prono))+'</span></div></article>';
+    }
+    html+='</div></div>';
+  }
+  list.innerHTML=html;
+}
+
+function initSelects(){
+  const sd=document.getElementById("f-date");
+  sd.innerHTML='<option value="">Toutes les dates</option>'+
+    ALL_DATES.map(d=>'<option value="'+d+'"'+(d===state.date?' selected':'')+'>'+fmtDate(d)+'</option>').join("");
+  const st=document.getElementById("f-team");
+  st.innerHTML='<option value="">Toutes les équipes</option>'+
+    TEAMS.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");
+  const sg=document.getElementById("f-group");
+  sg.innerHTML='<option value="">Tous les groupes</option>'+
+    GROUP_FILTERS.map(g=>'<option value="'+g.value+'">'+g.label+'</option>').join("");
+
+  sd.onchange=e=>{state.date=e.target.value;render();};
+  st.onchange=e=>{state.team=e.target.value;render();};
+  sg.onchange=e=>{state.group=e.target.value;render();};
+}
+
+document.getElementById("btn-today").onclick=()=>{
+  state={date:defaultDate(),team:"",group:""};
+  document.getElementById("f-date").value=state.date;
+  document.getElementById("f-team").value="";
+  document.getElementById("f-group").value="";
+  render();
+};
+document.getElementById("btn-reset").onclick=()=>{
+  state={date:"",team:"",group:""};
+  document.getElementById("f-date").value="";
+  document.getElementById("f-team").value="";
+  document.getElementById("f-group").value="";
+  render();
+};
+
+initSelects();
+render();
+</script>
+</body>
+</html>
